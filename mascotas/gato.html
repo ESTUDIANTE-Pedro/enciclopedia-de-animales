@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gato (Felis catus): Un ágil compañero, misterioso y juguetón.">
+    <title>Gato - Enciclopedia de animales</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="tema-populares">
+
+    <header class="cabecera">
+        <h1 class="cabecera__titulo">Reino Animal</h1>
+        
+        <nav class="menu">
+            <ul class="menu__lista">
+                <li class="menu__item">
+                    <a href="../index.html" class="menu__enlace">Inicio</a>
+                </li>
+                
+                <li class="menu__item menu__item--desplegable">
+                    <a href="#" class="menu__enlace">Tipos ▾</a>
+                    <ul class="submenu">
+                        <li class="submenu__item">
+                            <a href="../Tipos/mamiferos.html" class="submenu__enlace">Mamíferos</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="../Tipos/reptiles.html" class="submenu__enlace">Reptiles</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="../Tipos/anfibios.html" class="submenu__enlace">Anfibios</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="../Tipos/peces.html" class="submenu__enlace">Peces</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="../Tipos/aves.html" class="submenu__enlace">Aves</a>
+                        </li>
+                    </ul>
+                </li>
+                
+                <li class="menu__item">
+                    <a href="../temidos.html" class="menu__enlace">Más temidos</a>
+                </li>
+                
+                <li class="menu__item">
+                    <a href="../mascotas.html" class="menu__enlace menu__enlace--activo">Mascotas</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="principal">
+        <section class="ficha">
+            <!-- Migas de pan -->
+            <nav class="migas" aria-label="Ruta de navegación">
+                <a href="../index.html" class="migas__enlace">Inicio</a>
+                <span class="migas__separador">&rsaquo;</span>
+                <a href="../mascotas.html" class="migas__enlace">Mascotas</a>
+                <span class="migas__separador">&rsaquo;</span>
+                <span class="migas__actual">Gato</span>
+            </nav>
+
+            <!-- Bloque superior en 2 columnas -->
+            <div class="ficha__superior">
+                <div class="ficha__foto-contenedor">
+                    <img src="../img/gato.jpg" alt="Gato atigrado" class="ficha__foto">
+                </div>
+
+                <div class="ficha__datos">
+                    <h2 class="ficha__nombre">Gato</h2>
+                    <p class="ficha__cientifico">Felis catus</p>
+
+                    <div class="ficha__grid-info">
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Descripción</h3>
+                            <p class="ficha__texto">
+                                Un ágil compañero, misterioso y juguetón.
+                            </p>
+                        </div>
+
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Taxonomía</h3>
+                            <p class="ficha__taxonomia">Reino Animal &middot; Mamífero &middot; Carnívoro</p>
+                        </div>
+
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Esperanza de vida</h3>
+                            <div class="barra" role="progressbar" aria-label="Esperanza de vida: 12-18 años" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
+                                <div class="barra__progreso" style="width: 85%;"></div>
+                            </div>
+                            <span class="barra__valor">12-18 años</span>
+                        </div>
+
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Peso medio</h3>
+                            <div class="barra" role="progressbar" aria-label="Peso medio: 4-5 kg" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
+                                <div class="barra__progreso" style="width: 35%;"></div>
+                            </div>
+                            <span class="barra__valor">4-5 kg</span>
+                        </div>
+
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Sociabilidad</h3>
+                            <div class="barra" role="progressbar" aria-label="Sociabilidad: Selectiva y cariñosa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
+                                <div class="barra__progreso" style="width: 65%;"></div>
+                            </div>
+                            <span class="barra__valor">Selectiva y cariñosa</span>
+                        </div>
+
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Cuidados</h3>
+                            <div class="barra" role="progressbar" aria-label="Cuidados: Moderados e independientes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
+                                <div class="barra__progreso" style="width: 55%;"></div>
+                            </div>
+                            <span class="barra__valor">Moderados e independientes</span>
+                        </div>
+                    </div>
+
+                    <p class="ficha__resumen">
+                        Felino doméstico de gran agilidad y sentidos muy desarrollados, conocido por su independencia y curiosidad. Aunque disfruta de sus momentos de descanso y exploración en solitario, crea lazos muy estrechos y afectuosos con las personas con las que convive.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bloque inferior: 2 Animales relacionados + Botón volver -->
+            <div class="ficha__inferior">
+                <div class="relacionados">
+                    <h3 class="relacionados__titulo">Animales Relacionados</h3>
+                    <div class="relacionados__lista">
+                        <a href="conejo.html" class="tarjeta tarjeta--mini">
+                            <img src="../img/conejo.jpg" alt="Conejo" class="tarjeta__imagen">
+                            <h3 class="tarjeta__nombre">Conejo</h3>
+                        </a>
+                        <a href="perro.html" class="tarjeta tarjeta--mini">
+                            <img src="../img/perro.jpg" alt="Perro" class="tarjeta__imagen">
+                            <h3 class="tarjeta__nombre">Perro</h3>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ficha__accion">
+                    <a href="../mascotas.html" class="boton-volver">Volver a Mascotas</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p class="pie__texto">&copy; 2026 Enciclopedia de animales &middot; Autor: Pedro Sánchez Collado</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anaconda (Eunectes murinus): La serpiente más pesada y robusta del mundo, experta nadadora y constrictora.">
+    <title>Anaconda - Enciclopedia de animales</title>
+    <link rel="stylesheet" href="../../css/estilos.css">
+</head>
+<body>
+
+    <header class="cabecera">
+        <h1 class="cabecera__titulo">Reino Animal</h1>
+        
+        <nav class="menu">
+            <ul class="menu__lista">
+                <li class="menu__item">
+                    <a href="../../index.html" class="menu__enlace">Inicio</a>
+                </li>
+                
+                <li class="menu__item menu__item--desplegable">
+                    <a href="#" class="menu__enlace menu__enlace--activo">Tipos ▾</a>
+                    <ul class="submenu">
+                        <li class="submenu__item">
+                            <a href="../mamiferos.html" class="submenu__enlace">Mamíferos</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="../reptiles.html" class="submenu__enlace">Reptiles</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="../anfibios.html" class="submenu__enlace">Anfibios</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="../peces.html" class="submenu__enlace">Peces</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="../aves.html" class="submenu__enlace">Aves</a>
+                        </li>
+                    </ul>
+                </li>
+                
+                <li class="menu__item">
+                    <a href="../../temidos.html" class="menu__enlace">Más temidos</a>
+                </li>
+                
+                <li class="menu__item">
+                    <a href="../../mascotas.html" class="menu__enlace">Mascotas</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="principal">
+        <section class="ficha">
+            <!-- Migas de pan -->
+            <nav class="migas" aria-label="Ruta de navegación">
+                <a href="../../index.html" class="migas__enlace">Inicio</a>
+                <span class="migas__separador">&rsaquo;</span>
+                <a href="../reptiles.html" class="migas__enlace">Reptiles</a>
+                <span class="migas__separador">&rsaquo;</span>
+                <span class="migas__actual">Anaconda</span>
+            </nav>
+
+            <!-- Bloque superior en 2 columnas -->
+            <div class="ficha__superior">
+                <div class="ficha__foto-contenedor">
+                    <img src="../../img/anaconda.jpg" alt="Anaconda verde" class="ficha__foto">
+                </div>
+
+                <div class="ficha__datos">
+                    <h2 class="ficha__nombre">Anaconda</h2>
+                    <p class="ficha__cientifico">Eunectes murinus</p>
+
+                    <div class="ficha__grid-info">
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Descripción</h3>
+                            <p class="ficha__texto">
+                                La serpiente más pesada y robusta del mundo, experta nadadora y constrictora.
+                            </p>
+                        </div>
+
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Taxonomía</h3>
+                            <p class="ficha__taxonomia">Reino Animal &middot; Reptil &middot; Escamoso</p>
+                        </div>
+
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Esperanza de vida</h3>
+                            <div class="barra" role="progressbar" aria-label="Esperanza de vida: 10-15 años" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45">
+                                <div class="barra__progreso" style="width: 45%;"></div>
+                            </div>
+                            <span class="barra__valor">10-15 años</span>
+                        </div>
+
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Peso medio</h3>
+                            <div class="barra" role="progressbar" aria-label="Peso medio: 70-150 kg" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
+                                <div class="barra__progreso" style="width: 80%;"></div>
+                            </div>
+                            <span class="barra__valor">70-150 kg</span>
+                        </div>
+
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Sociabilidad</h3>
+                            <div class="barra" role="progressbar" aria-label="Sociabilidad: Solitaria y sigilosa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+                                <div class="barra__progreso" style="width: 20%;"></div>
+                            </div>
+                            <span class="barra__valor">Solitaria y sigilosa</span>
+                        </div>
+
+                        <div class="ficha__bloque">
+                            <h3 class="ficha__subtitulo">Hábitat</h3>
+                            <div class="barra" role="progressbar" aria-label="Hábitat: Ríos y selvas de Sudamérica" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
+                                <div class="barra__progreso" style="width: 85%;"></div>
+                            </div>
+                            <span class="barra__valor">Ríos y selvas de Sudamérica</span>
+                        </div>
+                    </div>
+
+                    <p class="ficha__resumen">
+                        La anaconda verde es una boa gigante semiacuática que habita en las cuencas de los ríos Amazonas y Orinoco. Aunque no es venenosa, utiliza su enorme fuerza muscular para inmovilizar a sus presas mediante constricción, pasando gran parte del tiempo sumergida al acecho.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bloque inferior: 2 Animales relacionados + Botón volver -->
+            <div class="ficha__inferior">
+                <div class="relacionados">
+                    <h3 class="relacionados__titulo">Animales Relacionados</h3>
+                    <div class="relacionados__lista">
+                        <a href="../../temidos/cobra.html" class="tarjeta tarjeta--mini">
+                            <img src="../../img/cobra.jpg" alt="Cobra real" class="tarjeta__imagen">
+                            <h3 class="tarjeta__nombre">Cobra real</h3>
+                        </a>
+                        <a href="komodo.html" class="tarjeta tarjeta--mini">
+                            <img src="../../img/komodo.jpg" alt="Dragón de Komodo" class="tarjeta__imagen">
+                            <h3 class="tarjeta__nombre">Dragón de Komodo</h3>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ficha__accion">
+                    <a href="../reptiles.html" class="boton-volver">Volver a Reptiles</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p class="pie__texto">&copy; 2026 Enciclopedia de animales &middot; Autor: Pedro Sánchez Collado</p>
+    </footer>
+
+</body>
+</html>

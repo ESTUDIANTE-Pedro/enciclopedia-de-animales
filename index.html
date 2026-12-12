@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="El reino animal (Animalia) reúne a organismos pluricelulares y heterótrofos que se caracterizan por su capacidad de desplazamiento, sus sistemas nerviosos y su adaptación a…">
+    <title>Enciclopedia de animales</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="cabecera">
+        <h1 class="cabecera__titulo">Reino Animal</h1>
+        
+        <nav class="menu">
+            <ul class="menu__lista">
+                <li class="menu__item">
+                    <a href="index.html" class="menu__enlace menu__enlace--activo" aria-current="page">Inicio</a>
+                </li>
+                
+                <li class="menu__item menu__item--desplegable">
+                    <a href="#" class="menu__enlace">Tipos ▾</a>
+                    <ul class="submenu">
+                        <li class="submenu__item">
+                            <a href="Tipos/mamiferos.html" class="submenu__enlace">Mamíferos</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="Tipos/reptiles.html" class="submenu__enlace">Reptiles</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="Tipos/anfibios.html" class="submenu__enlace">Anfibios</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="Tipos/peces.html" class="submenu__enlace">Peces</a>
+                        </li>
+                        <li class="submenu__item">
+                            <a href="Tipos/aves.html" class="submenu__enlace">Aves</a>
+                        </li>
+                    </ul>
+                </li>
+                
+                <li class="menu__item">
+                    <a href="temidos.html" class="menu__enlace">Más temidos</a>
+                </li>
+                
+                <li class="menu__item">
+                    <a href="mascotas.html" class="menu__enlace">Mascotas</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="portada-grid">
+            
+            <!-- COLUMNA IZQUIERDA: Carrusel de imágenes cambiantes -->
+            <div class="carrusel">
+                <figure class="carrusel__item">
+                    <img src="img/leon.jpg" alt="León africano" class="carrusel__img">
+                    <figcaption class="carrusel__nombre">León africano</figcaption>
+                </figure>
+
+                <figure class="carrusel__item">
+                    <img src="img/tiburon.jpg" alt="Tiburón blanco" class="carrusel__img">
+                    <figcaption class="carrusel__nombre">Tiburón blanco</figcaption>
+                </figure>
+
+                <figure class="carrusel__item">
+                    <img src="img/aguila.jpg" alt="Águila real" class="carrusel__img">
+                    <figcaption class="carrusel__nombre">Águila real</figcaption>
+                </figure>
+
+                <figure class="carrusel__item">
+                    <img src="img/ajolote.jpg" alt="Ajolote" class="carrusel__img">
+                    <figcaption class="carrusel__nombre">Ajolote</figcaption>
+                </figure>
+
+                <figure class="carrusel__item">
+                    <img src="img/komodo.jpg" alt="Dragón de Komodo" class="carrusel__img">
+                    <figcaption class="carrusel__nombre">Dragón de Komodo</figcaption>
+                </figure>
+            </div>
+
+            <!-- COLUMNA DERECHA: Texto explicativo y cifras -->
+            <div class="portada-info">
+                <article class="portada-info__texto">
+                    <h2 class="portada-info__titulo">¿Qué son los animales?</h2>
+                    <p class="portada-info__parrafo">
+                        El reino animal (<em>Animalia</em>) reúne a organismos pluricelulares y heterótrofos 
+                        que se caracterizan por su capacidad de desplazamiento, sus sistemas nerviosos y su 
+                        adaptación a todos los ecosistemas terrestres, acuáticos y aéreos.
+                    </p>
+                </article>
+
+                <div class="portada-info__cifras">
+                    <article class="tarjeta-cifra">
+                        <span class="tarjeta-cifra__numero">+1,5 millones</span>
+                        <p class="tarjeta-cifra__etiqueta">de especies descritas en el planeta</p>
+                    </article>
+
+                    <article class="tarjeta-cifra">
+                        <span class="tarjeta-cifra__numero">3 medios</span>
+                        <p class="tarjeta-cifra__etiqueta">hábitats terrestres, acuáticos y aéreos</p>
+                    </article>
+
+                    <article class="tarjeta-cifra">
+                        <span class="tarjeta-cifra__numero">+600 millones</span>
+                        <p class="tarjeta-cifra__etiqueta">de años de historia evolutiva</p>
+                    </article>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+        <footer class="pie">
+        <p class="pie__texto">&copy; 2026 Enciclopedia de animales &middot; Autor: Pedro Sánchez Collado</p>
+    </footer>
+
+
+</body>
+</html>

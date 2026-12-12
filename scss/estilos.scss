@@ -1,0 +1,727 @@
+// =========================================
+// 1. DECLARACIÓN DE COLORES Y TEMAS
+// =========================================
+$verde-bosque: #1B4332;
+$verde-hoja:   #40916C;
+$marfil-fondo: #F8F9F6;
+$texto-oscuro: #1E2421;
+$blanco-puro:  #FFFFFF;
+
+// Colores para secciones especiales
+$rojo-oscuro:  #991B1B;
+$rojo-alerta:  #EF4444;
+$azul-cobalto: #1D4ED8;
+$ambar-calido: #F59E0B;
+
+:root {
+  --bg-pagina:      #{$marfil-fondo};
+  --bg-tarjeta:     #{$blanco-puro};
+  --texto-pagina:   #{$texto-oscuro};
+  --primario:       #{$verde-bosque};
+  --secundario:     #{$verde-hoja};
+  --texto-cabecera: #{$blanco-puro};
+}
+
+body.tema-temidos {
+  --bg-pagina:    #121214;
+  --bg-tarjeta:   #1E1E22;
+  --texto-pagina: #F4F4F5;
+  --primario:     #{$rojo-oscuro};
+  --secundario:   #{$rojo-alerta};
+}
+
+body.tema-populares {
+  --bg-pagina:    #F0F7FF;
+  --bg-tarjeta:   #{$blanco-puro};
+  --texto-pagina: #1E293B;
+  --primario:     #{$azul-cobalto};
+  --secundario:   #{$ambar-calido};
+}
+
+// =========================================
+// 2. ESTILOS GENERALES DE LA PÁGINA
+// =========================================
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-pagina);
+  color: var(--texto-pagina);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+// =========================================
+// 3. CABECERA Y NAVEGACIÓN DESPLEGABLE
+// =========================================
+.cabecera {
+  background-color: var(--primario);
+  color: var(--texto-cabecera);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__titulo {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+    color: var(--texto-cabecera);
+    text-decoration: none;
+  }
+}
+
+.menu {
+  &__lista {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  &__item {
+    position: relative;
+
+    &--desplegable:hover .submenu,
+    &--desplegable:focus-within .submenu {
+      display: block;
+    }
+  }
+
+  &__enlace {
+    color: var(--texto-cabecera);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    display: block;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+
+    &:hover,
+    &--activo {
+      background-color: var(--secundario);
+    }
+  }
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--primario);
+  list-style: none;
+  min-width: 170px;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+
+  &__enlace {
+    color: var(--texto-cabecera);
+    text-decoration: none;
+    display: block;
+    padding: 0.7rem 1rem;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: var(--secundario);
+    }
+  }
+}
+
+// =========================================
+// 4. PORTADA: ESTRUCTURA EN DOS COLUMNAS
+// =========================================
+.portada-grid {
+  max-width: 1600px;
+  margin: 2.5rem auto;
+  padding: 0 2.5rem;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 3.5rem;
+  align-items: stretch;
+}
+
+// =========================================
+// 5. CARRUSEL DE IMÁGENES (COLUMNA IZQUIERDA)
+// =========================================
+.carrusel {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+
+  &__item {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    animation: cambiarFoto 30s infinite;
+
+    &:nth-child(1) { animation-delay: -1.5s; }
+    &:nth-child(2) { animation-delay: 4.5s; }
+    &:nth-child(3) { animation-delay: 10.5s; }
+    &:nth-child(4) { animation-delay: 16.5s; }
+    &:nth-child(5) { animation-delay: 22.5s; }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+  }
+
+  &__nombre {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: $blanco-puro;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  &:hover {
+    .carrusel__img {
+      transform: scale(1.06);
+    }
+
+    .carrusel__nombre {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@keyframes cambiarFoto {
+  0%   { opacity: 0; }
+  5%   { opacity: 1; }
+  20%  { opacity: 1; }
+  25%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+// =========================================
+// 6. TEXTO Y CIFRAS (COLUMNA DERECHA)
+// =========================================
+.portada-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  &__titulo {
+    color: var(--primario);
+    font-size: 1.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  &__parrafo {
+    line-height: 1.7;
+    font-size: 1.05rem;
+  }
+
+  &__cifras {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+}
+
+.tarjeta-cifra {
+  background-color: var(--bg-tarjeta);
+  border-left: 4px solid var(--secundario);
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  &__numero {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primario);
+    margin-bottom: 0.2rem;
+  }
+
+  &__etiqueta {
+    font-size: 0.95rem;
+  }
+}
+
+// =========================================
+// 7. PIE DE PÁGINA (FOOTER)
+// =========================================
+.pie {
+  background-color: var(--primario);
+  color: var(--texto-cabecera);
+  text-align: center;
+  padding: 1.25rem 2rem;
+  margin-top: 3rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+
+  &__texto {
+    margin: 0;
+    opacity: 0.92;
+  }
+}
+
+@media (max-width: 900px) {
+  .portada-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .carrusel {
+    min-height: 380px;
+
+    &__nombre {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+// =========================================
+// 8. MASCOTAS / TEMIDOS
+// =========================================
+.principal {
+  padding: 2.5rem 1.5rem 1rem;
+}
+
+.mascotas {
+  max-width: 1050px;
+  margin: 0 auto;
+  text-align: center;
+
+  &__titulo {
+    color: var(--primario);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  &__descripcion {
+    color: var(--texto-pagina);
+    max-width: 680px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+    font-size: 1.05rem;
+  }
+
+  &__galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+
+    @media (max-width: 850px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 550px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+a.tarjeta,
+.tarjeta {
+  display: block;
+  text-decoration: none;
+  color: var(--texto-pagina);
+  cursor: pointer;
+  background-color: var(--bg-tarjeta);
+  border-radius: 14px;
+  padding: 1.1rem 1.1rem 1.25rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid var(--secundario);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  &:hover,
+  &:visited,
+  &:focus {
+    text-decoration: none;
+    color: var(--texto-pagina);
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+  }
+
+  &__imagen {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  &__nombre {
+    color: var(--texto-pagina);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 0;
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+  }
+}
+
+// =========================================
+// 9. ESTILO DE FICHAS DE MASCOTAS / TEMIDOS
+// =========================================
+.ficha {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.migas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+  color: var(--texto-pagina);
+
+  &__enlace {
+    color: var(--primario);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__separador {
+    opacity: 0.6;
+  }
+
+  &__actual {
+    font-weight: 600;
+  }
+}
+
+.ficha__superior {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+
+  @media (max-width: 850px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.ficha__foto-contenedor {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  background-color: var(--bg-tarjeta);
+}
+
+.ficha__foto {
+  width: 100%;
+  aspect-ratio: 4 / 4.3;
+  object-fit: cover;
+  display: block;
+  
+  transition: transform 0.5s ease;
+
+  &:hover {
+    transform: scale(1.06);
+  }
+}
+
+.ficha__datos {
+  text-align: left;
+}
+
+.ficha__nombre {
+  color: var(--primario);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.ficha__cientifico {
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--texto-pagina);
+  opacity: 0.85;
+  margin-bottom: 1.75rem;
+}
+
+.ficha__grid-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem 2rem;
+  margin-bottom: 1.75rem;
+
+  @media (max-width: 500px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ficha__subtitulo {
+  color: var(--primario);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.ficha__texto,
+.ficha__taxonomia {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--texto-pagina);
+}
+
+.barra {
+  width: 100%;
+  height: 12px;
+  background-color: #d8e2dc;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+
+  &__progreso {
+    height: 100%;
+    background-color: var(--secundario);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  &__valor {
+    display: block;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--texto-pagina);
+  }
+}
+
+.ficha__resumen {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--texto-pagina);
+}
+
+.ficha__inferior {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 3rem;
+  align-items: end;
+
+  @media (max-width: 850px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.relacionados {
+  &__titulo {
+    color: var(--primario);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  &__lista {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.tarjeta--mini {
+  padding: 0.65rem;
+  border-radius: 12px;
+
+  .tarjeta__imagen {
+    margin-bottom: 0;
+    border-radius: 8px;
+  }
+}
+
+.boton-volver {
+  display: block;
+  width: 100%;
+  background-color: var(--primario);
+  color: var(--texto-cabecera);
+  text-align: center;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 1.05rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: var(--secundario);
+    color: var(--texto-cabecera);
+    transform: translateY(-2px);
+  }
+}
+
+// =========================================
+// 10. PUNTOS DE CORTE: TABLET Y MÓVIL
+// Ordenador: 1024px o más (como estaba).
+// Tablet: de 768px a 1023px. Móvil: menos de 768px.
+// =========================================
+
+// Tablet
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cabecera {
+    padding: 1rem 1.5rem;
+  }
+
+  .menu {
+    &__lista {
+      gap: 0.75rem;
+    }
+  }
+
+  .portada-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+  }
+
+  .carrusel {
+    min-height: 440px;
+
+    &__nombre {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .principal {
+    padding: 2rem 1.5rem 1rem;
+  }
+
+  .mascotas {
+    &__galeria {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+}
+
+// Móvil
+@media (max-width: 767px) {
+  .cabecera {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+
+    &__titulo {
+      text-align: center;
+    }
+  }
+
+  .menu {
+    &__lista {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem 0.5rem;
+    }
+
+    &__enlace {
+      padding: 0.5rem 0.6rem;
+    }
+  }
+
+  .submenu {
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 6px;
+  }
+
+  .portada-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+  }
+
+  .carrusel {
+    min-height: 320px;
+
+    &__nombre {
+      opacity: 1;
+      transform: translateY(0);
+      font-size: 1rem;
+      bottom: 1rem;
+      left: 1rem;
+    }
+  }
+
+  .portada-info {
+    &__titulo {
+      font-size: 1.5rem;
+    }
+  }
+
+  .principal {
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  .mascotas {
+    &__titulo {
+      font-size: 1.8rem;
+    }
+
+    &__descripcion {
+      margin-bottom: 2rem;
+    }
+
+    &__galeria {
+      gap: 1.25rem;
+    }
+  }
+
+  .ficha__nombre {
+    font-size: 2rem;
+  }
+
+  .pie {
+    padding: 1rem;
+    margin-top: 2rem;
+  }
+}
